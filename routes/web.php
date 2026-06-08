@@ -14,9 +14,10 @@ Route::get('/', function () {
 Route::middleware(['auth'])->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/items', [DashboardController::class, 'index'])->name('items.index');
 
     // Items CRUD
-    Route::resource('items', ItemController::class);
+    Route::resource('items', ItemController::class)->except(['index']);
 
     // Categories CRUD
     Route::resource('categories', CategoryController::class);

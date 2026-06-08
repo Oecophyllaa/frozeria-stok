@@ -74,7 +74,7 @@ class ItemController extends Controller
 
         Item::create($validated);
 
-        return redirect()->route('items.index')
+        return redirect()->route('dashboard')
             ->with('success', 'Barang berhasil ditambahkan.');
     }
 
@@ -123,7 +123,7 @@ class ItemController extends Controller
 
         $item->update($validated);
 
-        return redirect()->route('items.index')
+        return redirect()->route('dashboard')
             ->with('success', 'Barang berhasil diperbarui.');
     }
 
@@ -138,7 +138,7 @@ class ItemController extends Controller
 
         $item->delete();
 
-        return redirect()->route('items.index')
+        return redirect()->route('dashboard')
             ->with('success', 'Barang berhasil dihapus.');
     }
 }

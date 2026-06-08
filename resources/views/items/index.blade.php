@@ -1,8 +1,10 @@
 <x-layouts._app>
     @push('styles')
-    <style>
-        [x-cloak] { display: none !important; }
-    </style>
+        <style>
+            [x-cloak] {
+                display: none !important;
+            }
+        </style>
     @endpush
 
     {{-- Stats Cards --}}
@@ -42,19 +44,17 @@
     </div>
 
     {{-- Search, Filter & Add Button --}}
-    <div
-        x-data="{
-            isOpen: false,
-            deleteUrl: '',
-            itemName: '',
-            open(id, name, url) {
-                this.itemName = name;
-                this.deleteUrl = url;
-                this.isOpen = true;
-            },
-            close() { this.isOpen = false; }
-        }"
-    >
+    <div x-data="{
+        isOpen: false,
+        deleteUrl: '',
+        itemName: '',
+        open(id, name, url) {
+            this.itemName = name;
+            this.deleteUrl = url;
+            this.isOpen = true;
+        },
+        close() { this.isOpen = false; }
+    }">
         {{-- Delete Modal --}}
         @include('items._delete_modal')
 
@@ -69,12 +69,8 @@
                                     <span class="input-icon-addon">
                                         <i class="fa fa-search"></i>
                                     </span>
-                                    <input type="text"
-                                           name="search"
-                                           id="search"
-                                           class="form-control"
-                                           placeholder="Cari barang..."
-                                           value="{{ request('search') }}">
+                                    <input type="text" name="search" id="search" class="form-control" placeholder="Cari barang..."
+                                        value="{{ request('search') }}">
                                 </div>
                             </div>
                         </form>
@@ -86,14 +82,10 @@
                             @if (request('search'))
                                 <input type="hidden" name="search" value="{{ request('search') }}">
                             @endif
-                            <select name="category_id"
-                                    id="category_id"
-                                    class="form-control"
-                                    onchange="this.form.submit()">
+                            <select name="category_id" id="category_id" class="form-control" onchange="this.form.submit()">
                                 <option value="">Semua Kategori</option>
                                 @foreach ($categories as $category)
-                                    <option value="{{ $category->id }}"
-                                        {{ request('category_id') == $category->id ? 'selected' : '' }}>
+                                    <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>
                                         {{ $category->name }}
                                     </option>
                                 @endforeach
@@ -141,13 +133,10 @@
                                 <td>{{ $item->unit }}</td>
                                 <td>Rp {{ number_format($item->price, 0, ',', '.') }}</td>
                                 <td>
-                                    <a href="{{ route('items.show', $item) }}"
-                                       class="btn btn-secondary btn-sm">Detail</a>
-                                    <a href="{{ route('items.edit', $item) }}"
-                                       class="btn btn-info btn-sm">Edit</a>
-                                    <button type="button"
-                                            class="btn btn-danger btn-sm"
-                                            @click="open({{ $item->id }}, '{{ addslashes($item->name) }}', '{{ route('items.destroy', $item) }}')">
+                                    <a href="{{ route('items.show', $item) }}" class="btn btn-secondary btn-sm">Detail</a>
+                                    <a href="{{ route('items.edit', $item) }}" class="btn btn-info btn-sm">Edit</a>
+                                    <button type="button" class="btn btn-danger btn-sm"
+                                        @click="open({{ $item->id }}, '{{ addslashes($item->name) }}', '{{ route('items.destroy', $item) }}')">
                                         Hapus
                                     </button>
                                 </td>
